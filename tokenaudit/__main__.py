@@ -35,8 +35,8 @@ def print_summary(report):
         print("Synthetic refund sandbox | simulated calls and prices")
     for name, run in report["runs"].items():
         print(
-            f"{name:10}  ${Decimal(run['usd']):.6f}  {run['calls']} calls  "
-            f"{run['input'] + run['output']:,} tokens  {run['retries']} retries  "
+            f"{name:10}  ${Decimal(run['usd']):.6f}  {run['calls']} {'call' if run['calls'] == 1 else 'calls'}  "
+            f"{run['input'] + run['output']:,} tokens  {run['retries']} {'retry' if run['retries'] == 1 else 'retries'}  "
             f"{run['passed']}/{run['count']} passed  {run['unknown']} unknown"
         )
         diff = report["comparisons"].get(name)

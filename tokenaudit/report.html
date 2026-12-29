@@ -70,10 +70,10 @@ function refresh(){
  $('policies').replaceChildren(...names.map(k=>{const b=el('button',cap(k));b.setAttribute('aria-pressed',k===selected);b.onclick=()=>{selected=k;$('filter').value='all';$('query').value='';refresh();$('policies').children[names.indexOf(k)].focus()};return b}));
  const delta=Number(base.usd)-Number(r.usd);
  const diff=Number(base.usd)?(100*Math.abs(delta)/Number(base.usd)).toFixed(1)+'% '+(delta>=0?'less':'more'):'No baseline spend';
- const metrics=[['Run cost',money(r.usd),change?diff+' vs baseline':'Estimated USD'],['Passed',r.passed+' / '+r.count,r.unknown+' unknown · '+(r.count-r.unknown-r.passed)+' failed'],['Cost per pass',r.usd_per_pass?money(r.usd_per_pass):'—',r.usd_per_pass?'All spend ÷ passes':'Incomplete or no passes'],['Model calls',num(r.calls),num(r.retries)+' retries · '+num(r.input+r.output)+' tokens']];
+ const metrics=[['Run cost',money(r.usd),change?diff+' vs baseline':'Estimated USD'],['Passed',r.passed+' / '+r.count,r.unknown+' unknown · '+(r.count-r.unknown-r.passed)+' failed'],['Cost per pass',r.usd_per_pass?money(r.usd_per_pass):'—',r.usd_per_pass?'All spend ÷ passes':'Incomplete or no passes'],['Model calls',num(r.calls),num(r.retries)+(r.retries===1?' retry':' retries')+' · '+num(r.input+r.output)+' tokens']];
  $('metrics').replaceChildren(...metrics.map(([name,v,t])=>{const a=el('article');a.append(el('small',name),el('strong',v),el('div',t));return a}));
  $('verdict').className='summary'+(n||r.unknown?' warn':'');
- $('verdict').textContent=change?(n?n+' regressions. Inspect '+change.regressions.slice(0,5).join(', ')+(n>5?' …':'.'):'No regressions in these paired tasks. ')+(change.recoveries.length?' Recovered '+change.recoveries.length+' tasks.':'')+(data.demo&&selected==='hybrid'?' Extra checks cost more tokens, but the cheaper first pass lowers total spend.':''):r.unknown?'Some outcomes are unknown. Cost per pass is unavailable.':'Baseline run · '+num(r.cached)+' cached input tokens and '+num(r.reasoning)+' reasoning tokens.';
+ $('verdict').textContent=change?(n?n+(n===1?' regression':' regressions')+'. Inspect '+change.regressions.slice(0,5).join(', ')+(n>5?' …':'.'):'No regressions in these paired tasks. ')+(change.recoveries.length?' Recovered '+change.recoveries.length+(change.recoveries.length===1?' task.':' tasks.'):'')+(data.demo&&selected==='hybrid'?' Extra checks cost more tokens, but the cheaper first pass lowers total spend.':''):r.unknown?'Some outcomes are unknown. Cost per pass is unavailable.':'Baseline run · '+num(r.cached)+' cached input tokens and '+num(r.reasoning)+' reasoning tokens.';
  drawTasks();
 }
 function drawTasks(){
@@ -83,7 +83,7 @@ function drawTasks(){
   if(!id.toLowerCase().includes(q)||(f!=='all'&&f!==status&&!(f==='regression'&&reg)))continue;
   const d=el('details'),s=el('summary');
   const delta=Number(t.usd)-Number(before.usd);
-  s.append(el('span',id),el('span',t.calls.length+' calls'),el('span',delta===0?'—':(delta>0?'+':'−')+money(Math.abs(delta))),el('span',money(t.usd)),el('span',reg?'Regressed':cap(status),status));
+  s.append(el('span',id),el('span',t.calls.length+(t.calls.length===1?' call':' calls')),el('span',delta===0?'—':(delta>0?'+':'−')+money(Math.abs(delta))),el('span',money(t.usd)),el('span',reg?'Regressed':cap(status),status));
   d.append(s);if(t.note)d.append(el('p',t.note));
   const table=el('table'),scroll=el('div','','scroll');
   const head=table.createTHead().insertRow();for(const v of ['Step','Model','Input','Cached','Output','Reasoning','Cost'])head.append(el('th',v));

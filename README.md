@@ -4,13 +4,15 @@
 
 TokenAudit is a local Python tool that prices AI workflow traces, compares two runs of the same tasks, and identifies exactly which outcomes got worse. Use it before changing a model, routing rule, or retry policy.
 
-[Demo](#demo) · [Quick start](#quick-start) · [Trace format](docs/trace-format.md) · [Research plan](docs/research.md) · [Retry Lab](experiments/retry-lab/README.md) · [Apache 2.0](LICENSE)
+[Try the live demo](https://aakashaggarwal92.github.io/tokenaudit/) · [Walkthrough](#demo) · [Quick start](#quick-start) · [Trace format](docs/trace-format.md) · [Research plan](docs/research.md) · [Retry Lab](experiments/retry-lab/README.md) · [Apache 2.0](LICENSE)
 
 ![TokenAudit demo comparing baseline, compact and hybrid refund policies by estimated USD and verified orders](docs/comparison.svg)
 
 ## Demo
 
-[Download the interactive demo](https://github.com/aakashaggarwal92/tokenaudit/raw/refs/heads/main/demo/index.html) and open the saved HTML in your browser. It works offline with no account or API key. You can also [inspect the HTML](demo/index.html) or regenerate it with the command below.
+**[Open the interactive demo](https://aakashaggarwal92.github.io/tokenaudit/)** in your browser. No sign-in or API key required.
+
+For offline use, [download the HTML file](https://github.com/aakashaggarwal92/tokenaudit/raw/refs/heads/main/demo/index.html) and open it locally. You can also [inspect the HTML](demo/index.html) or regenerate it with the command below.
 
 1. Choose **Compact**, then filter to **Regressions**. Four orders appear.
 2. Expand **ORD-003**. The refund succeeded, its acknowledgment was lost, and a blind retry issued a second refund.
