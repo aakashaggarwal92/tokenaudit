@@ -1,0 +1,38 @@
+name: TokenAudit
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python -m pip install .
+      - run: tokenaudit demo --html audit.html
+      - run: tokenaudit compare examples/baseline.jsonl examples/hybrid.jsonl --prices examples/prices.json --fail-on-regression --max-usd 0.12
+      - run: tokenaudit audit examples/trace.json --prices examples/prices.json
+  retry-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: experiments/retry-lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - run: python retry_lab.py --policy bounded --budget 4 --enforce-wait

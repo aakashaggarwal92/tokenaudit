@@ -1,0 +1,71 @@
+{
+  "resourceSpans": [
+    {
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "tokenaudit.demo"
+          },
+          "spans": [
+            {
+              "traceId": "95dce5cbb82341fdb1dc28df3024032a",
+              "spanId": "a2beab0198d34724",
+              "kind": 3,
+              "name": "chat large-demo",
+              "attributes": [
+                {
+                  "key": "gen_ai.response.model",
+                  "value": {
+                    "stringValue": "large-demo"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1940"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "260"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "800"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.reasoning.output_tokens",
+                  "value": {
+                    "intValue": "140"
+                  }
+                },
+                {
+                  "key": "tokenaudit.task_id",
+                  "value": {
+                    "stringValue": "ORD-001"
+                  }
+                },
+                {
+                  "key": "tokenaudit.ok",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "tokenaudit.step",
+                  "value": {
+                    "stringValue": "Check eligibility"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

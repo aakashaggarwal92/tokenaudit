@@ -1,0 +1,12 @@
+{
+  "large-demo": {
+    "input": 5,
+    "cached": 1,
+    "output": 15
+  },
+  "small-demo": {
+    "input": 0.5,
+    "cached": 0.1,
+    "output": 1.5
+  }
+}

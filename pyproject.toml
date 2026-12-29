@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokenaudit-lab"
+version = "0.1.0"
+description = "Compare AI workflow costs against verified task outcomes, offline."
+requires-python = ">=3.10"
+readme = "README.md"
+license = "Apache-2.0"
+dependencies = []
+
+[project.scripts]
+tokenaudit = "tokenaudit.__main__:main"
+
+[tool.setuptools]
+packages = ["tokenaudit"]
+
+[tool.setuptools.package-data]
+tokenaudit = ["*.html"]
+
+[tool.ruff]
+line-length = 100
