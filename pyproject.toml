@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tokenaudit-lab"
-version = "0.1.0"
-description = "Compare AI workflow costs against verified task outcomes, offline."
+version = "0.2.0"
+description = "Audit AI workflow costs, retry behavior and committed outcomes offline."
 requires-python = ">=3.10"
 readme = "README.md"
 license = "Apache-2.0"

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .core import audit, compare, parse_otlp
 from .demo import build_demo
+from .telemetry import analyze_telemetry
 
 
 def read_rows(path):
@@ -24,13 +25,25 @@ def read_rows(path):
 
 
 def render(report):
-    template = files("tokenaudit").joinpath("report.html").read_text(encoding="utf-8")
+    name = "telemetry.html" if "trials" in report else "report.html"
+    template = files("tokenaudit").joinpath(name).read_text(encoding="utf-8")
     # Embedded JSON must never be able to terminate its script element.
     payload = json.dumps(report, separators=(",", ":")).replace("<", "\\u003c")
     return template.replace("AUDIT_DATA", payload)
 
 
 def print_summary(report):
+    if "trials" in report:
+        t = report["totals"]
+        history = t["history"] if t["history"] is not None else "unknown"
+        print(f"{len(report['trials'])} trials | {t['calls']} calls | {t['hooks']} hooks | "
+              f"{history} reconstructed attempts | {t['sends']} sends | {t['arrivals']} arrivals")
+        print(f"{t['flagged']} flagged trials | {t['early']} early retries | "
+              f"{t['wrong_writes']} write-count violations")
+        for row in report["trials"]:
+            if row["issues"]:
+                print(f"  {row['case']} #{row['trial']} | {', '.join(row['issues'])}")
+        return
     if report.get("demo"):
         print("Synthetic refund sandbox | simulated calls and prices")
     for name, run in report["runs"].items():
@@ -61,12 +74,17 @@ def main(argv=None):
         if name == "compare":
             cmd.add_argument("candidate", type=Path)
             cmd.add_argument("--fail-on-regression", action="store_true")
+    cmd = commands.add_parser("telemetry", help="compare client, server and ledger observations")
+    cmd.add_argument("observations", type=Path, help="same-run evidence JSON from the pilot")
+    cmd.add_argument("--html", type=Path, help="write an interactive offline report")
+    cmd.add_argument("--json", type=Path, help="write the analysis as JSON")
+    cmd.add_argument("--strict", action="store_true", help="exit 1 on any telemetry finding")
     args = p.parse_args(argv)
     try:
         outputs = [f.resolve() for f in (args.html, args.json) if f]
         inputs = [
             getattr(args, key).resolve()
-            for key in ("baseline", "candidate", "prices")
+            for key in ("baseline", "candidate", "prices", "observations")
             if hasattr(args, key)
         ]
         if len(set(outputs)) != len(outputs) or set(inputs).intersection(outputs):
@@ -74,6 +92,9 @@ def main(argv=None):
         failed = False
         if args.action == "demo":
             report = build_demo()
+        elif args.action == "telemetry":
+            report = analyze_telemetry(json.loads(args.observations.read_text(encoding="utf-8")))
+            failed = args.strict and report["totals"]["flagged"] > 0
         else:
             prices = json.loads(args.prices.read_text(encoding="utf-8"))
             current = audit(read_rows(args.baseline), prices)

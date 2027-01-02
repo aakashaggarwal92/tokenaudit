@@ -1,14 +1,36 @@
 # TokenAudit
 
-**Does switching models still save money when you count failed tasks and retries?**
+**What did a workflow cost, how many times did it run, and what did it actually change?**
 
-TokenAudit is a local Python tool that prices AI workflow traces, compares two runs of the same tasks, and identifies exactly which outcomes got worse. Use it before changing a model, routing rule, or retry policy.
+TokenAudit is a local Python tool that prices AI workflow traces, compares two runs of the same tasks, and identifies exactly which outcomes got worse. The telemetry experiment compares retry history, HTTP sends, server arrivals and committed writes from the same operation.
 
-[Try the live demo](https://aakashaggarwal92.github.io/tokenaudit/) · [Walkthrough](#demo) · [Quick start](#quick-start) · [Trace format](docs/trace-format.md) · [Research plan](docs/research.md) · [Retry Lab](experiments/retry-lab/README.md) · [Apache 2.0](LICENSE)
+[Telemetry demo](https://aakashaggarwal92.github.io/tokenaudit/telemetry.html) · [Workflow demo](https://aakashaggarwal92.github.io/tokenaudit/) · [Walkthrough](#demo) · [Quick start](#quick-start) · [Trace format](docs/trace-format.md) · [Research plan](docs/research.md) · [Retry Lab](experiments/retry-lab/README.md) · [Apache 2.0](LICENSE)
 
 ![TokenAudit demo comparing baseline, compact and hybrid refund policies by estimated USD and verified orders](docs/comparison.svg)
 
 ## Demo
+
+### Did a successful retry write twice?
+
+[Explore the telemetry report](https://aakashaggarwal92.github.io/tokenaudit/telemetry.html) and select **Write cases**. Both disconnects produce a client protocol error followed by HTTP 200. The ledger reveals which retry duplicated a write.
+
+| First connection drops | Server arrivals | Final HTTP status | SQLite writes |
+| --- | ---: | ---: | ---: |
+| Before commit | 2 | 200 | 1 |
+| After commit | 2 | 200 | **2** |
+| After commit, with a stable key enforced by SQLite | 2 | 200 | 1 |
+
+Across **24 local trials**, 36 response hooks captured completed calls. Adding urllib3 retry history reconstructed all 75 requests received by the server. The report flags three duplicate writes and three early retries. These are deliberately injected faults. No model provider, payment service or telemetry vendor was involved.
+
+From a local checkout, run the analyzer without installing dependencies.
+
+```sh
+python -m tokenaudit telemetry experiments/telemetry/observations.json --html audit.html --json report.json
+```
+
+Add `--strict` to exit 1 when checks fail. The example intentionally fails that check. See the [experiment guide](experiments/telemetry/README.md) for a passing fixture, raw data format, reproduction commands and limitations. The telemetry command accepts the pilot evidence format. The cost audit below separately supports OTLP JSON.
+
+### Can a cheaper agent handle refunds?
 
 **[Open the interactive demo](https://aakashaggarwal92.github.io/tokenaudit/)** in your browser. No sign-in or API key required.
 
@@ -60,7 +82,7 @@ Replace `hybrid.jsonl` with `compact.jsonl` to exercise the failing check. A che
 | Exit | Meaning |
 | ---: | --- |
 | 0 | Analysis finished and all enabled checks passed |
-| 1 | The cost limit or regression check failed. Reports are still written. |
+| 1 | A cost, regression or strict telemetry check failed. Reports are still written. |
 | 2 | Invalid command, input data, price map or output path |
 
 ### Use the Python API
@@ -88,16 +110,18 @@ The CLI does not infer business success from an HTTP status, validate a provider
 
 ## Experiments and roadmap
 
+- [Telemetry pilot](experiments/telemetry/README.md) compares client and server events with SQLite commits. [Raw observations](experiments/telemetry/observations.json) include every repeat.
 - [Retry Lab](experiments/retry-lab/README.md) runs three real Python SDKs against local HTTP failures. Includes a separate interactive report and 60 recorded cases. Its request counts are independent of billing.
 - [Experiment design](docs/research.md) explains the refund simulator, assumptions, limitations and a protocol for testing model substitutions.
-- **Next** — add repeated trials with uncertainty intervals, adapters for more trace formats, and sandboxed workflow execution.
-- **Research** — investigate whether an action-conditioned model can predict downstream regressions better than simple rules. Version 0.1 ships measurement and deterministic simulation only.
+- **Next** — compare emitted HTTP spans with receiver logs during the same SDK runs, including incomplete responses and delayed commits.
+- **Research** — investigate whether an action-conditioned model can predict downstream regressions better than simple rules. Version 0.2 measures observed behavior. Failure prediction and production validation remain open research questions.
 
 ## Development
 
 ```sh
 python -m unittest discover -s tests -v
 python -m tokenaudit demo --html demo/index.html
+python -m tokenaudit telemetry experiments/telemetry/observations.json --html demo/telemetry.html
 ```
 
 The optional SDK experiment has its [own dependencies](experiments/retry-lab/requirements.txt). See [contributing](CONTRIBUTING.md) for how to add a case and [security](SECURITY.md) for reporting sensitive issues.

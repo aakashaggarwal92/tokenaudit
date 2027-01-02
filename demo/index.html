@@ -40,8 +40,9 @@ th,td{padding:9px 10px;background:#f5f8f5}th{color:var(--ink2);font-size:11px;te
 @media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}article,.panel{padding:13px}.line{grid-template-columns:76px 1fr 92px;gap:5px;font-size:12px}summary{font-size:12px;grid-template-columns:1.1fr 1fr 1fr .7fr}summary span:nth-child(3){display:none}header>div{gap:2px;padding:10px 0}header small{font-size:10px}main{padding-top:20px}nav button{padding:7px 11px}.line b{overflow-wrap:anywhere}}
 @media(max-width:440px){header small{width:100%}summary{grid-template-columns:1.25fr 1fr .7fr}summary span:nth-child(2){display:none}.flex select,.flex input{font-size:13px;width:46%;padding:7px}}
 </style></head>
-<body><header><div><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#86e7b8" d="M1 3H31L27 10H5ZM6 13H26L22 20H10ZM11 23H21L16 31Z"/></svg>TokenAudit</div><small>Offline report &nbsp; / &nbsp; v0.1.0</small></div></header>
+<body><header><div><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#86e7b8" d="M1 3H31L27 10H5ZM6 13H26L22 20H10ZM11 23H21L16 31Z"/></svg>TokenAudit</div><small>Offline report &nbsp; / &nbsp; v0.2.0</small></div></header>
 <main>
+<a id="telemetry" style="display:none;color:var(--green);font-weight:600" href="telemetry.html">Explore HTTP retries and duplicate writes →</a>
 <div class="label" id="label"></div><h1 id="title"></h1><p id="intro"></p>
 <nav id="policies" aria-label="Select run"></nav>
 <div aria-live="polite"><div id="metrics" class="metrics"></div><div class="summary" id="verdict"></div></div>
@@ -57,6 +58,7 @@ th,td{padding:9px 10px;background:#f5f8f5}th{color:var(--ink2);font-size:11px;te
 'use strict';
 const el=(tag,txt='',cls='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=txt;return n};
 const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),runs=data.runs;
+if(data.demo && location.hostname==='aakashaggarwal92.github.io') $('telemetry').style.display='inline-block';
 const money=x=>'$'+Number(x).toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:8});
 const num=x=>x.toLocaleString('en-US'), cap=s=>s[0].toUpperCase()+s.slice(1);
 const names=Object.keys(runs), base=runs.baseline;

@@ -1,0 +1,1840 @@
+{
+  "python": "3.13.5",
+  "requests": "2.32.3",
+  "urllib3": "2.3.0",
+  "trials": [
+    {
+      "trial": 1,
+      "case": "healthy",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 1,
+      "header_sends": 1,
+      "arrivals": 1,
+      "ledger_writes": 0,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 3.504
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 6.044,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 4.732
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 5.43,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 5.584
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 1,
+      "case": "bad_input",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 1,
+      "header_sends": 1,
+      "arrivals": 1,
+      "ledger_writes": 0,
+      "final_status": 400,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 1.186
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 400,
+            "response_ms": 2.62,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.911
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 2.214,
+            "call": 1,
+            "reply": 400,
+            "reply_start_ms": 2.274
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 1,
+      "case": "outage",
+      "app_calls": 3,
+      "response_hooks": 3,
+      "reconstructed_attempts": 9,
+      "header_sends": 9,
+      "arrivals": 9,
+      "ledger_writes": 0,
+      "final_status": 503,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.808
+          },
+          {
+            "call": 2,
+            "start_ms": 204.136
+          },
+          {
+            "call": 3,
+            "start_ms": 406.9
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 503,
+            "response_ms": 3.971,
+            "retry_history": [
+              503,
+              503
+            ]
+          },
+          {
+            "call": 2,
+            "status": 503,
+            "response_ms": 206.658,
+            "retry_history": [
+              503,
+              503
+            ]
+          },
+          {
+            "call": 3,
+            "status": 503,
+            "response_ms": 409.568,
+            "retry_history": [
+              503,
+              503
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.44
+          },
+          {
+            "call": 1,
+            "send_ms": 2.32
+          },
+          {
+            "call": 1,
+            "send_ms": 3.412
+          },
+          {
+            "call": 2,
+            "send_ms": 204.899
+          },
+          {
+            "call": 2,
+            "send_ms": 205.742
+          },
+          {
+            "call": 2,
+            "send_ms": 206.344
+          },
+          {
+            "call": 3,
+            "send_ms": 407.709
+          },
+          {
+            "call": 3,
+            "send_ms": 408.585
+          },
+          {
+            "call": 3,
+            "send_ms": 409.202
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.716,
+            "call": 1,
+            "reply": 503,
+            "reply_start_ms": 1.76
+          },
+          {
+            "received_ms": 2.53,
+            "call": 1,
+            "reply": 503,
+            "reply_start_ms": 2.555
+          },
+          {
+            "received_ms": 3.675,
+            "call": 1,
+            "reply": 503,
+            "reply_start_ms": 3.704
+          },
+          {
+            "received_ms": 205.1,
+            "call": 2,
+            "reply": 503,
+            "reply_start_ms": 205.14
+          },
+          {
+            "received_ms": 205.857,
+            "call": 2,
+            "reply": 503,
+            "reply_start_ms": 205.883
+          },
+          {
+            "received_ms": 206.455,
+            "call": 2,
+            "reply": 503,
+            "reply_start_ms": 206.476
+          },
+          {
+            "received_ms": 408.136,
+            "call": 3,
+            "reply": 503,
+            "reply_start_ms": 408.178
+          },
+          {
+            "received_ms": 408.719,
+            "call": 3,
+            "reply": 503,
+            "reply_start_ms": 408.74
+          },
+          {
+            "received_ms": 409.343,
+            "call": 3,
+            "reply": 503,
+            "reply_start_ms": 409.367
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 1,
+      "case": "rate_fixed",
+      "app_calls": 2,
+      "response_hooks": 2,
+      "reconstructed_attempts": 4,
+      "header_sends": 4,
+      "arrivals": 4,
+      "ledger_writes": 0,
+      "final_status": 200,
+      "wait_gaps_ms": [
+        1001.622,
+        1003.836,
+        204.016
+      ],
+      "early_gaps": 1,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 1.051
+          },
+          {
+            "call": 2,
+            "start_ms": 2210.307
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 429,
+            "response_ms": 2009.319,
+            "retry_history": [
+              429,
+              429
+            ]
+          },
+          {
+            "call": 2,
+            "status": 200,
+            "response_ms": 2211.878,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.7
+          },
+          {
+            "call": 1,
+            "send_ms": 1003.162
+          },
+          {
+            "call": 1,
+            "send_ms": 2004.696
+          },
+          {
+            "call": 2,
+            "send_ms": 2211.066
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.899,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 1.93
+          },
+          {
+            "received_ms": 1003.552,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 1003.606
+          },
+          {
+            "received_ms": 2007.442,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 2007.498
+          },
+          {
+            "received_ms": 2211.514,
+            "call": 2,
+            "reply": 200,
+            "reply_start_ms": 2211.564
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 1,
+      "case": "rate_wait",
+      "app_calls": 2,
+      "response_hooks": 2,
+      "reconstructed_attempts": 4,
+      "header_sends": 4,
+      "arrivals": 4,
+      "ledger_writes": 0,
+      "final_status": 200,
+      "wait_gaps_ms": [
+        1003.212,
+        1009.97,
+        1002.176
+      ],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 1.354
+          },
+          {
+            "call": 2,
+            "start_ms": 3016.519
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 429,
+            "response_ms": 2016.208,
+            "retry_history": [
+              429,
+              429
+            ]
+          },
+          {
+            "call": 2,
+            "status": 200,
+            "response_ms": 3018.167,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 2.158
+          },
+          {
+            "call": 1,
+            "send_ms": 1005.238
+          },
+          {
+            "call": 1,
+            "send_ms": 2006.748
+          },
+          {
+            "call": 2,
+            "send_ms": 3017.496
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 2.374,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 2.415
+          },
+          {
+            "received_ms": 1005.627,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 1005.685
+          },
+          {
+            "received_ms": 2015.655,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 2015.718
+          },
+          {
+            "received_ms": 3017.894,
+            "call": 2,
+            "reply": 200,
+            "reply_start_ms": 3017.956
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 1,
+      "case": "drop_before",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 2,
+      "header_sends": 2,
+      "arrivals": 2,
+      "ledger_writes": 1,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.869
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 3.582,
+            "retry_history": [
+              "ProtocolError"
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.766
+          },
+          {
+            "call": 1,
+            "send_ms": 2.575
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 2.048,
+            "call": 1,
+            "reply": "disconnect"
+          },
+          {
+            "received_ms": 2.959,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 3.294
+          }
+        ],
+        "ledger": [
+          [
+            1,
+            "one",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "case": "drop_after",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 2,
+      "header_sends": 2,
+      "arrivals": 2,
+      "ledger_writes": 2,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.682
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 3.45,
+            "retry_history": [
+              "ProtocolError"
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.339
+          },
+          {
+            "call": 1,
+            "send_ms": 2.354
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.726,
+            "call": 1,
+            "reply": "disconnect"
+          },
+          {
+            "received_ms": 2.833,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 3.185
+          }
+        ],
+        "ledger": [
+          [
+            1,
+            "one",
+            null
+          ],
+          [
+            2,
+            "one",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "trial": 1,
+      "case": "drop_after_keyed",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 2,
+      "header_sends": 2,
+      "arrivals": 2,
+      "ledger_writes": 1,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 3.244
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 8.136,
+            "retry_history": [
+              "ProtocolError"
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 4.512
+          },
+          {
+            "call": 1,
+            "send_ms": 6.462
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 5.358,
+            "call": 1,
+            "reply": "disconnect"
+          },
+          {
+            "received_ms": 7.216,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 7.437
+          }
+        ],
+        "ledger": [
+          [
+            1,
+            "one",
+            "stable-one"
+          ]
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "case": "healthy",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 1,
+      "header_sends": 1,
+      "arrivals": 1,
+      "ledger_writes": 0,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.606
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 1.802,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.28
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.54,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 1.573
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 2,
+      "case": "bad_input",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 1,
+      "header_sends": 1,
+      "arrivals": 1,
+      "ledger_writes": 0,
+      "final_status": 400,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.836
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 400,
+            "response_ms": 2.991,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.448
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 2.6,
+            "call": 1,
+            "reply": 400,
+            "reply_start_ms": 2.691
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 2,
+      "case": "outage",
+      "app_calls": 3,
+      "response_hooks": 3,
+      "reconstructed_attempts": 9,
+      "header_sends": 9,
+      "arrivals": 9,
+      "ledger_writes": 0,
+      "final_status": 503,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.897
+          },
+          {
+            "call": 2,
+            "start_ms": 204.009
+          },
+          {
+            "call": 3,
+            "start_ms": 409.059
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 503,
+            "response_ms": 3.786,
+            "retry_history": [
+              503,
+              503
+            ]
+          },
+          {
+            "call": 2,
+            "status": 503,
+            "response_ms": 208.609,
+            "retry_history": [
+              503,
+              503
+            ]
+          },
+          {
+            "call": 3,
+            "status": 503,
+            "response_ms": 414.905,
+            "retry_history": [
+              503,
+              503
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.55
+          },
+          {
+            "call": 1,
+            "send_ms": 2.569
+          },
+          {
+            "call": 1,
+            "send_ms": 3.295
+          },
+          {
+            "call": 2,
+            "send_ms": 204.849
+          },
+          {
+            "call": 2,
+            "send_ms": 207.211
+          },
+          {
+            "call": 2,
+            "send_ms": 207.995
+          },
+          {
+            "call": 3,
+            "send_ms": 411.641
+          },
+          {
+            "call": 3,
+            "send_ms": 413.298
+          },
+          {
+            "call": 3,
+            "send_ms": 414.369
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.829,
+            "call": 1,
+            "reply": 503,
+            "reply_start_ms": 1.869
+          },
+          {
+            "received_ms": 2.741,
+            "call": 1,
+            "reply": 503,
+            "reply_start_ms": 2.766
+          },
+          {
+            "received_ms": 3.472,
+            "call": 1,
+            "reply": 503,
+            "reply_start_ms": 3.495
+          },
+          {
+            "received_ms": 205.339,
+            "call": 2,
+            "reply": 503,
+            "reply_start_ms": 205.407
+          },
+          {
+            "received_ms": 207.37,
+            "call": 2,
+            "reply": 503,
+            "reply_start_ms": 207.392
+          },
+          {
+            "received_ms": 208.264,
+            "call": 2,
+            "reply": 503,
+            "reply_start_ms": 208.289
+          },
+          {
+            "received_ms": 412.26,
+            "call": 3,
+            "reply": 503,
+            "reply_start_ms": 412.399
+          },
+          {
+            "received_ms": 413.733,
+            "call": 3,
+            "reply": 503,
+            "reply_start_ms": 413.761
+          },
+          {
+            "received_ms": 414.537,
+            "call": 3,
+            "reply": 503,
+            "reply_start_ms": 414.557
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 2,
+      "case": "rate_fixed",
+      "app_calls": 2,
+      "response_hooks": 2,
+      "reconstructed_attempts": 4,
+      "header_sends": 4,
+      "arrivals": 4,
+      "ledger_writes": 0,
+      "final_status": 200,
+      "wait_gaps_ms": [
+        1001.621,
+        1001.629,
+        201.792
+      ],
+      "early_gaps": 1,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 1.914
+          },
+          {
+            "call": 2,
+            "start_ms": 2206.803
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 429,
+            "response_ms": 2006.587,
+            "retry_history": [
+              429,
+              429
+            ]
+          },
+          {
+            "call": 2,
+            "status": 200,
+            "response_ms": 2208.399,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 2.566
+          },
+          {
+            "call": 1,
+            "send_ms": 1004.0
+          },
+          {
+            "call": 1,
+            "send_ms": 2005.615
+          },
+          {
+            "call": 2,
+            "send_ms": 2207.612
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 2.822,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 2.865
+          },
+          {
+            "received_ms": 1004.486,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 1004.54
+          },
+          {
+            "received_ms": 2006.169,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 2006.232
+          },
+          {
+            "received_ms": 2208.024,
+            "call": 2,
+            "reply": 200,
+            "reply_start_ms": 2208.119
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 2,
+      "case": "rate_wait",
+      "app_calls": 2,
+      "response_hooks": 2,
+      "reconstructed_attempts": 4,
+      "header_sends": 4,
+      "arrivals": 4,
+      "ledger_writes": 0,
+      "final_status": 200,
+      "wait_gaps_ms": [
+        1001.526,
+        1002.097,
+        1002.114
+      ],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 5.084
+          },
+          {
+            "call": 2,
+            "start_ms": 3010.866
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 429,
+            "response_ms": 2010.565,
+            "retry_history": [
+              429,
+              429
+            ]
+          },
+          {
+            "call": 2,
+            "status": 200,
+            "response_ms": 3012.892,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 5.768
+          },
+          {
+            "call": 1,
+            "send_ms": 1007.238
+          },
+          {
+            "call": 1,
+            "send_ms": 2009.233
+          },
+          {
+            "call": 2,
+            "send_ms": 3011.662
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 6.192,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 6.254
+          },
+          {
+            "received_ms": 1007.78,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 1007.908
+          },
+          {
+            "received_ms": 2010.005,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 2010.088
+          },
+          {
+            "received_ms": 3012.202,
+            "call": 2,
+            "reply": 200,
+            "reply_start_ms": 3012.274
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 2,
+      "case": "drop_before",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 2,
+      "header_sends": 2,
+      "arrivals": 2,
+      "ledger_writes": 1,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 1.27
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 4.494,
+            "retry_history": [
+              "ProtocolError"
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 2.03
+          },
+          {
+            "call": 1,
+            "send_ms": 3.216
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 2.374,
+            "call": 1,
+            "reply": "disconnect"
+          },
+          {
+            "received_ms": 3.585,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 4.067
+          }
+        ],
+        "ledger": [
+          [
+            1,
+            "one",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "case": "drop_after",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 2,
+      "header_sends": 2,
+      "arrivals": 2,
+      "ledger_writes": 2,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 1.018
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 4.933,
+            "retry_history": [
+              "ProtocolError"
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 2.419
+          },
+          {
+            "call": 1,
+            "send_ms": 4.115
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 3.276,
+            "call": 1,
+            "reply": "disconnect"
+          },
+          {
+            "received_ms": 4.335,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 4.658
+          }
+        ],
+        "ledger": [
+          [
+            1,
+            "one",
+            null
+          ],
+          [
+            2,
+            "one",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "case": "drop_after_keyed",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 2,
+      "header_sends": 2,
+      "arrivals": 2,
+      "ledger_writes": 1,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.765
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 3.821,
+            "retry_history": [
+              "ProtocolError"
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.445
+          },
+          {
+            "call": 1,
+            "send_ms": 3.058
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 2.152,
+            "call": 1,
+            "reply": "disconnect"
+          },
+          {
+            "received_ms": 3.332,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 3.521
+          }
+        ],
+        "ledger": [
+          [
+            1,
+            "one",
+            "stable-one"
+          ]
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "case": "healthy",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 1,
+      "header_sends": 1,
+      "arrivals": 1,
+      "ledger_writes": 0,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 1.039
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 2.257,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.662
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.936,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 1.968
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 3,
+      "case": "bad_input",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 1,
+      "header_sends": 1,
+      "arrivals": 1,
+      "ledger_writes": 0,
+      "final_status": 400,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.585
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 400,
+            "response_ms": 1.699,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.092
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.424,
+            "call": 1,
+            "reply": 400,
+            "reply_start_ms": 1.461
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 3,
+      "case": "outage",
+      "app_calls": 3,
+      "response_hooks": 3,
+      "reconstructed_attempts": 9,
+      "header_sends": 9,
+      "arrivals": 9,
+      "ledger_writes": 0,
+      "final_status": 503,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.574
+          },
+          {
+            "call": 2,
+            "start_ms": 203.769
+          },
+          {
+            "call": 3,
+            "start_ms": 407.299
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 503,
+            "response_ms": 3.514,
+            "retry_history": [
+              503,
+              503
+            ]
+          },
+          {
+            "call": 2,
+            "status": 503,
+            "response_ms": 206.997,
+            "retry_history": [
+              503,
+              503
+            ]
+          },
+          {
+            "call": 3,
+            "status": 503,
+            "response_ms": 410.696,
+            "retry_history": [
+              503,
+              503
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.234
+          },
+          {
+            "call": 1,
+            "send_ms": 2.219
+          },
+          {
+            "call": 1,
+            "send_ms": 2.907
+          },
+          {
+            "call": 2,
+            "send_ms": 204.384
+          },
+          {
+            "call": 2,
+            "send_ms": 205.499
+          },
+          {
+            "call": 2,
+            "send_ms": 206.379
+          },
+          {
+            "call": 3,
+            "send_ms": 408.053
+          },
+          {
+            "call": 3,
+            "send_ms": 409.03
+          },
+          {
+            "call": 3,
+            "send_ms": 410.004
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.569,
+            "call": 1,
+            "reply": 503,
+            "reply_start_ms": 1.624
+          },
+          {
+            "received_ms": 2.422,
+            "call": 1,
+            "reply": 503,
+            "reply_start_ms": 2.443
+          },
+          {
+            "received_ms": 3.234,
+            "call": 1,
+            "reply": 503,
+            "reply_start_ms": 3.259
+          },
+          {
+            "received_ms": 204.681,
+            "call": 2,
+            "reply": 503,
+            "reply_start_ms": 204.725
+          },
+          {
+            "received_ms": 205.792,
+            "call": 2,
+            "reply": 503,
+            "reply_start_ms": 205.822
+          },
+          {
+            "received_ms": 206.588,
+            "call": 2,
+            "reply": 503,
+            "reply_start_ms": 206.637
+          },
+          {
+            "received_ms": 408.405,
+            "call": 3,
+            "reply": 503,
+            "reply_start_ms": 408.451
+          },
+          {
+            "received_ms": 409.312,
+            "call": 3,
+            "reply": 503,
+            "reply_start_ms": 409.338
+          },
+          {
+            "received_ms": 410.198,
+            "call": 3,
+            "reply": 503,
+            "reply_start_ms": 410.221
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 3,
+      "case": "rate_fixed",
+      "app_calls": 2,
+      "response_hooks": 2,
+      "reconstructed_attempts": 4,
+      "header_sends": 4,
+      "arrivals": 4,
+      "ledger_writes": 0,
+      "final_status": 200,
+      "wait_gaps_ms": [
+        1001.607,
+        1002.242,
+        202.303
+      ],
+      "early_gaps": 1,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.928
+          },
+          {
+            "call": 2,
+            "start_ms": 2206.96
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 429,
+            "response_ms": 2006.672,
+            "retry_history": [
+              429,
+              429
+            ]
+          },
+          {
+            "call": 2,
+            "status": 200,
+            "response_ms": 2208.736,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.534
+          },
+          {
+            "call": 1,
+            "send_ms": 1003.171
+          },
+          {
+            "call": 1,
+            "send_ms": 2005.501
+          },
+          {
+            "call": 2,
+            "send_ms": 2207.902
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.977,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 2.022
+          },
+          {
+            "received_ms": 1003.629,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 1003.705
+          },
+          {
+            "received_ms": 2005.947,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 2006.01
+          },
+          {
+            "received_ms": 2208.313,
+            "call": 2,
+            "reply": 200,
+            "reply_start_ms": 2208.366
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 3,
+      "case": "rate_wait",
+      "app_calls": 2,
+      "response_hooks": 2,
+      "reconstructed_attempts": 4,
+      "header_sends": 4,
+      "arrivals": 4,
+      "ledger_writes": 0,
+      "final_status": 200,
+      "wait_gaps_ms": [
+        1001.569,
+        1001.61,
+        1002.662
+      ],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 1.033
+          },
+          {
+            "call": 2,
+            "start_ms": 3006.341
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 429,
+            "response_ms": 2006.015,
+            "retry_history": [
+              429,
+              429
+            ]
+          },
+          {
+            "call": 2,
+            "status": 200,
+            "response_ms": 3008.449,
+            "retry_history": []
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.722
+          },
+          {
+            "call": 1,
+            "send_ms": 1003.256
+          },
+          {
+            "call": 1,
+            "send_ms": 2004.807
+          },
+          {
+            "call": 2,
+            "send_ms": 3007.531
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.983,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 2.021
+          },
+          {
+            "received_ms": 1003.59,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 1003.656
+          },
+          {
+            "received_ms": 2005.266,
+            "call": 1,
+            "reply": 429,
+            "reply_start_ms": 2005.349
+          },
+          {
+            "received_ms": 3008.011,
+            "call": 2,
+            "reply": 200,
+            "reply_start_ms": 3008.079
+          }
+        ],
+        "ledger": []
+      }
+    },
+    {
+      "trial": 3,
+      "case": "drop_before",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 2,
+      "header_sends": 2,
+      "arrivals": 2,
+      "ledger_writes": 1,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.82
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 3.626,
+            "retry_history": [
+              "ProtocolError"
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.64
+          },
+          {
+            "call": 1,
+            "send_ms": 2.426
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.892,
+            "call": 1,
+            "reply": "disconnect"
+          },
+          {
+            "received_ms": 2.636,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 3.263
+          }
+        ],
+        "ledger": [
+          [
+            1,
+            "one",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "case": "drop_after",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 2,
+      "header_sends": 2,
+      "arrivals": 2,
+      "ledger_writes": 2,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 1.07
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 3.88,
+            "retry_history": [
+              "ProtocolError"
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.998
+          },
+          {
+            "call": 1,
+            "send_ms": 3.157
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 2.38,
+            "call": 1,
+            "reply": "disconnect"
+          },
+          {
+            "received_ms": 3.371,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 3.589
+          }
+        ],
+        "ledger": [
+          [
+            1,
+            "one",
+            null
+          ],
+          [
+            2,
+            "one",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "case": "drop_after_keyed",
+      "app_calls": 1,
+      "response_hooks": 1,
+      "reconstructed_attempts": 2,
+      "header_sends": 2,
+      "arrivals": 2,
+      "ledger_writes": 1,
+      "final_status": 200,
+      "wait_gaps_ms": [],
+      "early_gaps": 0,
+      "evidence": {
+        "calls": [
+          {
+            "call": 1,
+            "start_ms": 0.563
+          }
+        ],
+        "responses": [
+          {
+            "call": 1,
+            "status": 200,
+            "response_ms": 3.303,
+            "retry_history": [
+              "ProtocolError"
+            ]
+          }
+        ],
+        "sends": [
+          {
+            "call": 1,
+            "send_ms": 1.117
+          },
+          {
+            "call": 1,
+            "send_ms": 2.08
+          }
+        ],
+        "server": [
+          {
+            "received_ms": 1.372,
+            "call": 1,
+            "reply": "disconnect"
+          },
+          {
+            "received_ms": 2.326,
+            "call": 1,
+            "reply": 200,
+            "reply_start_ms": 2.633
+          }
+        ],
+        "ledger": [
+          [
+            1,
+            "one",
+            "stable-one"
+          ]
+        ]
+      }
+    }
+  ]
+}
